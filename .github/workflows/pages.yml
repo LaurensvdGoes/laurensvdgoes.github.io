@@ -1,0 +1,76 @@
+name: Publish portfolio and preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Preview change signal"]
+    types: [completed]
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'develop' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out approved production
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+      - name: Check out public preview
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          path: development
+          persist-credentials: false
+      - name: Assemble static site
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, shutil
+
+          out = Path('_site')
+          (out / 'preview').mkdir(parents=True, exist_ok=True)
+          # Only approved website files; never include repository history or private data.
+          shutil.copyfile('production/index.html', out / 'index.html')
+          text = Path('development/index.html').read_text(encoding='utf-8')
+          robots = '<meta name="robots" content="noindex,nofollow">'
+          text, changed = re.subn(r'<meta\s+name=["\']robots["\'][^>]*>', robots, text, count=1, flags=re.I)
+          if not changed:
+              text = text.replace('</head>', robots + '</head>', 1)
+          banner = '<aside aria-label="Development preview" style="background:#d9bd92;color:#17232c;text-align:center;padding:8px 16px;font:600 13px system-ui">Development preview — not the production website</aside>'
+          if '</header>' not in text:
+              raise SystemExit('Preview header not found; review the template.')
+          text = text.replace('</header>', '</header>' + banner, 1)
+          text = text.replace('lvdg-theme', 'lvdg-preview-theme')
+          (out / 'preview' / 'index.html').write_text(text, encoding='utf-8')
+          assert (out / 'index.html').read_bytes() == Path('production/index.html').read_bytes()
+          PY
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy combined site
+        id: deployment
+        uses: actions/deploy-pages@v4
