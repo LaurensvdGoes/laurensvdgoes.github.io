@@ -27,9 +27,9 @@ html[data-theme="dark"] .project-placeholder .placeholder-meta{color:#c3ced7}
 @media(max-width:620px){.top-inner{gap:9px}.brand{gap:7px;min-width:0}.brandmark{font-size:12px}.brand span:last-child{white-space:normal;line-height:1.2}.menu{margin-left:auto;padding-inline:9px;flex-shrink:0}.theme-toggle{width:38px;height:38px;flex:0 0 38px;padding:0}.theme-label{display:none}.monogram{font-size:104px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 /* Hero portrait: retain the original photograph and frame; grayscale is presentation only. */
-.hero-art.portrait-frame{min-height:0;aspect-ratio:2048/1366;width:100%;display:block;background:transparent;border:1px solid #a68a62;overflow:hidden}
+.hero-art.portrait-frame{min-height:0;aspect-ratio:1/1;width:100%;display:block;background:transparent;border:1px solid #a68a62;overflow:hidden}
 .hero-art.portrait-frame::before,.hero-art.portrait-frame::after{content:none}
-.hero-portrait{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(100%)}
+.hero-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(100%);transform:scale(1.08);transform-origin:50% 38%}
 </style>
 </head>
 <body>
