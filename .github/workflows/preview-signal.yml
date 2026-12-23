@@ -1,0 +1,12 @@
+name: Preview change signal
+on:
+  push:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify default-branch Pages workflow
+        run: echo "Public development branch updated"
