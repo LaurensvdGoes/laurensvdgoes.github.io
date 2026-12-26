@@ -59,6 +59,33 @@ html[data-theme="dark"] .approved-project .project-measurement{color:#c1ced3}
 @media(max-width:620px){.project-metrics{gap:20px 15px}.project-metric-value{font-size:35px}.project-metric-label{font-size:13px}.project-comparison-row{grid-template-columns:42px minmax(0,1fr) 62px;gap:8px;font-size:13px}.approved-project .project-comparison-result{font-size:21px}}
 
 .theme-toggle{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.theme-icon{width:18px;height:18px;flex:0 0 18px;display:grid;place-items:center;line-height:0}.theme-icon svg{display:block;width:18px;height:18px}.theme-icon .theme-sun{display:none}.theme-toggle[aria-pressed="true"] .theme-moon{display:none}.theme-toggle[aria-pressed="true"] .theme-sun{display:block}
+
+/* AI & Innovation: scoped styles matching the selected-projects palette. */
+.ai-innovation{margin-top:42px;padding-top:34px;border-top:1px solid #c7bcaa}
+.ai-innovation h3{font:400 clamp(31px,3.8vw,46px)/1.12 var(--serif);letter-spacing:-.04em;margin:0 0 12px}
+.ai-intro{max-width:79ch;margin:0 0 24px}
+.ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ai-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid #c7bcaa;background:#f0eade}
+.ai-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;color:#79592e;border:1px solid #bba888;padding:5px 9px}
+.ai-status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.ai-card h4{font:400 27px/1.15 var(--serif);letter-spacing:-.02em;margin:0}
+.ai-card p{margin:0;font-size:15px;line-height:1.6}
+.ai-card .ai-contribution{margin-top:auto;padding-top:12px;border-top:1px solid #c7bcaa;width:100%;font-size:13px}
+.ai-card .ai-contribution strong{font-weight:600;color:#79592e}
+.ai-process{margin-top:24px;padding:20px 24px;border:1px solid #c7bcaa;background:#eae4d7}
+.ai-process h4{font:400 23px/1.2 var(--serif);margin:0 0 14px}
+.ai-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.ai-steps li{position:relative;padding:11px 6px 0 0;border-top:2px solid #b69a72;font-size:14px;font-weight:600;min-width:0}
+.ai-steps li span{display:block;font-weight:400;font-size:13px;margin-top:3px}
+.ai-note{font-size:12px;line-height:1.5;color:#535d63;margin:15px 0 0}
+html[data-theme="dark"] .ai-innovation,html[data-theme="dark"] .ai-card,html[data-theme="dark"] .ai-card .ai-contribution,html[data-theme="dark"] .ai-process{border-color:#49627a}
+html[data-theme="dark"] .ai-card{background:#213a50}
+html[data-theme="dark"] .ai-process{background:#203447}
+html[data-theme="dark"] .ai-status,html[data-theme="dark"] .ai-card .ai-contribution strong{color:var(--gold)}
+html[data-theme="dark"] .ai-status{border-color:#8f795c}
+html[data-theme="dark"] .ai-note{color:#c1ced3}
+@media(max-width:850px){.ai-grid{gap:12px}.ai-card{padding:20px}.ai-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.ai-innovation{margin-top:32px;padding-top:26px}.ai-grid{grid-template-columns:1fr}.ai-card,.ai-process{padding:19px}.ai-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-card h4{font-size:25px}}
 </style>
 </head>
 <body>
@@ -372,7 +399,50 @@ V1zY5JP7OwccYK5hL6XJ/rdCT8CVeHvo6RjbAVzBA3BCr9S6AuxKTkLnoJXowcCQvjbKQUdylA48KY/O
 20TvR8EIzjn5ci6/lIdUYzHPYQA81QhWEE6GyUbA4Ayo2hDKU+/yMPUn/QgYxwZ8uSYOkS9esFYmtjWqUmkMCjgir2eyf7d/3TFd73hZ25Yw5EGxDIYAHE1OsvLHTTcadoTaOO9Rk3Ybw+vZLgjuV8aTB8A8YTC68AnpC5XrkGb+2pcOJrnhRa7r0aujLFdXXUa69USOdwirM3MZebYix+VB1YEl1jzkqqpP6hex/7IrEBerciglNo85MYae7+zAcpWVkK2gmSJ/16T6wel2lbgD7sFQZmF8/bZM70MQ7VjsrEWGvMRZrrHgiC1Gd4WgYtC3X4GLJSu/NId0qHES+ja9KdeudQi4a4dkMmGZoS/6/DDTGxRiFwT0u9rKfJMs3IlClQRX/FGdEn/HpKFgfJ37haKSmUmhrG13rvPmj/6A3ValIo1VKNp+e7HwlLGbraguUgOLRjR8ehs7RmWCRoSR7V5Re2CRJn/5e4abC2zOOOXz+h2354yqc4TjZi5W2pLOwrDYeCNd/UDn4vGuWRHj7N0jqTdB0RooDxiqCbiwNY6HgFLcwk/0I83emlNiHwOLjLSCEtEE0yj8mSgO+mR4yUEBo8BpONv8jHAMbxsuyJfVsVUNjpjJJVKGoKCGkcRUHxrwm6hzokXQmYSdUBA8AGLB3RPq5ZFTEFLrQ6QVW9GU0ba+Z6yFgiuvNj9IpyVwAK7TNyBnboRFzS7EoXS56bsfS6U1wXbbloflUO8eDEvqRYb/vHUZESqrHKUWUMWkA+VKUXPjxrqhE9raYcxdhWdXMHFYJTtWpeSdA/iajjWo7Qy+/d4hE8eQ1GyWhm3UZGH5qCva3Zj3Ydzl2hkKq4MlPR9irQrQxL77I5/Foj0Tl5MmVE0C3h8mye+i61MUY4r1+TT3HrYXWbTpIutxn7tkFK9H7jwLhniLTN5c2NPY3Gm8+Dcr/GC+CXX5oInfRqta4lcXM1AGcZWN0fsXQU5XylLFaRAJhiXcP5HSZyHvSI3BXeOFGOOv1Ctg
 69A9AiV+g6EWPw4gv2lBll4TO8b6GnDFoTq18/z3Kq0QFVpkDbau0Hcw4vDtNkhVCcXOtwCOP5rKhqknPwObSwAA" alt="Portrait of Laurens van der Goes" width="2048" height="1366" fetchpriority="high"></div></div><div class="frame hero-bottom"><a class="scroll-link" href="#about">Scroll to explore <span aria-hidden="true">↓</span></a><div class="socials"><a href="https://www.linkedin.com/in/laurensvandergoes/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/LaurensvdGoes" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lvdgoes27%40gmail.com" target="_blank" rel="noopener noreferrer">Email ↗</a></div></div></section>
 <section class="section light" id="about" aria-labelledby="about-title"><div class="frame about-layout"><h2 class="section-title" id="about-title">About me</h2><div id="about-content"><div class="empty">Biography pending approval</div></div></div></section>
-<section class="section work-section" id="work" aria-labelledby="work-title"><div class="frame"><div class="section-head"><h2 class="section-title" id="work-title">Selected projects</h2><p class="note" id="work-note">Project content pending approval</p></div><div class="section-line"></div><div class="project-grid" id="projects"><article class="project-placeholder" aria-label="Empty project layout"><div class="placeholder-art" aria-hidden="true"></div><div class="placeholder-meta">Project preview</div></article><article class="project-placeholder" aria-label="Empty project layout"><div class="placeholder-art" aria-hidden="true"></div><div class="placeholder-meta">Project preview</div></article><article class="project-placeholder" aria-label="Empty project layout"><div class="placeholder-art" aria-hidden="true"></div><div class="placeholder-meta">Project preview</div></article></div></div></section>
+<section class="section work-section" id="work" aria-labelledby="work-title"><div class="frame"><div class="section-head"><h2 class="section-title" id="work-title">Selected projects</h2><p class="note" id="work-note">Project content pending approval</p></div><div class="section-line"></div><div class="project-grid" id="projects"><article class="project-placeholder" aria-label="Empty project layout"><div class="placeholder-art" aria-hidden="true"></div><div class="placeholder-meta">Project preview</div></article><article class="project-placeholder" aria-label="Empty project layout"><div class="placeholder-art" aria-hidden="true"></div><div class="placeholder-meta">Project preview</div></article><article class="project-placeholder" aria-label="Empty project layout"><div class="placeholder-art" aria-hidden="true"></div><div class="placeholder-meta">Project preview</div></article></div>
+
+<section class="ai-innovation" id="ai-innovation" aria-labelledby="ai-title">
+  <h3 id="ai-title">AI &amp; Innovation</h3>
+  <p class="ai-intro">I connect business needs with emerging AI capabilities, identifying opportunities, translating requirements into practical use cases and taking ownership of experimentation and validation. My focus is on responsible adoption, measurable business value and human oversight.</p>
+  <div class="ai-grid">
+    <article class="ai-card">
+      <span class="ai-status">Ongoing role</span>
+      <h4>AI Adoption &amp; Collaboration</h4>
+      <p>As an AI Maker, I support colleagues in identifying practical applications, explore reusable solutions and facilitate collaboration between local business teams and central AI specialists.</p>
+      <p class="ai-contribution"><strong>My contribution:</strong> Use-case discovery, stakeholder coordination and colleague enablement.</p>
+    </article>
+    <article class="ai-card">
+      <span class="ai-status">Initial testing &amp; discovery</span>
+      <h4>AI-Assisted Business Operations</h4>
+      <p>Configured a reusable document assistant with predefined instructions and satisfactory initial tests. I also coordinate opportunities for document verification, knowledge retrieval and financial analysis, with human review retained.</p>
+      <p class="ai-contribution"><strong>My contribution:</strong> Requirements analysis, assistant configuration, testing and use-case coordination.</p>
+    </article>
+    <article class="ai-card">
+      <span class="ai-status">Prototype</span>
+      <h4>Document Intelligence Platform</h4>
+      <p>Developing a reusable foundation for processing unstructured documents, extracting and comparing information, and supporting traceable review and validation.</p>
+      <p class="ai-contribution"><strong>My contribution:</strong> Concept, solution architecture, AI-assisted development and iterative testing.</p>
+    </article>
+    <article class="ai-card">
+      <span class="ai-status">Prototype</span>
+      <h4>Intelligent Classification Assistant</h4>
+      <p>Designed a local-first classification prototype combining historical matching, rule-based checks and AI assistance, with auditability, confidence assessment and human oversight.</p>
+      <p class="ai-contribution"><strong>My contribution:</strong> Architecture, development, troubleshooting and refinement.</p>
+    </article>
+  </div>
+  <div class="ai-process">
+    <h4>From business need to practical solution</h4>
+    <ol class="ai-steps">
+      <li>Identify<span>Discover business friction</span></li>
+      <li>Define<span>Translate needs into use cases</span></li>
+      <li>Coordinate<span>Align business and technology</span></li>
+      <li>Prototype<span>Explore and develop solutions</span></li>
+      <li>Validate<span>Test and support adoption</span></li>
+    </ol>
+  </div>
+  <p class="ai-note">Initiatives are at different stages of development. Initial testing and prototypes are not production deployments; formal approval and further validation may be required.</p>
+</section>
+</div></section>
 <section class="section dark" aria-label="Career and expertise"><div class="frame details-grid"><div id="experience"><h2 class="section-title">Experience &amp; achievements</h2><div id="experience-content"><div class="empty">Experience and achievements pending approval</div></div></div><div id="skills"><h2 class="section-title">Skills &amp; expertise</h2><div id="skills-content"><div class="empty">Skills pending approval</div></div></div></div></section>
 <section class="section contact" id="contact" aria-labelledby="contact-title"><div class="frame contact-wrap"><div><h2 class="section-title" id="contact-title">Get in touch.</h2><p class="preview-mode">Professional contact</p></div><div class="contact-links"><a href="https://www.linkedin.com/in/laurensvandergoes/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="contact-value">linkedin.com/in/laurensvandergoes <span aria-hidden="true">↗</span></span></a><a href="https://github.com/LaurensvdGoes" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="contact-value">github.com/LaurensvdGoes <span aria-hidden="true">↗</span></span></a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lvdgoes27%40gmail.com" target="_blank" rel="noopener noreferrer"><span>Email</span><span class="contact-value">lvdgoes27@gmail.com <span aria-hidden="true">↗</span></span></a></div></div></section>
 </main><footer class="footer"><div class="frame footer-inner"><span>© 2026 Laurens van der Goes</span><a href="#main">Back to top ↑</a></div></footer>
